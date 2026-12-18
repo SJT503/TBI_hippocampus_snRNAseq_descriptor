@@ -1,120 +1,39 @@
-# TBI-HippoAtlas — Chronic Post-Traumatic Mouse Hippocampal snRNA-seq Analysis & Web Platform Code
+# TBI-HippoAtlas (v2.1.0) — Reproducible Analysis Pipeline, Processed Tables & Offline WebGL Database
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20508985.svg)](https://doi.org/10.5281/zenodo.20508985)
+[![Zenodo Concept Record](https://img.shields.io/badge/Zenodo-Record%2020508985-blue)](https://zenodo.org/records/20508985)
 
-> Companion code repository for: *TBI-HippoAtlas: a single-nucleus and translational reference atlas of the chronic post-traumatic mouse hippocampus* (Sheng *et al.*).
+> Companion repository for the *BMC Genomics* Database article:
+> **TBI-HippoAtlas: a single-nucleus transcriptomic and translational biomarker database of the chronic post-traumatic mouse hippocampus**
+> Jiangtao Sheng\*, Lihong Zhu, Xueer Liu, Runmin Lin, Kangsheng Li\*, Weiqiang Chen\*
 >
-> Public Sequencing Data: NCBI GEO Series **GSE333879** (https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE333879; BioProject `PRJNA1473151`; SRA `SRX33691010–SRX33691012`; publicly released 25 October 2026).
->
-> Interactive Web Atlas: https://sjt503.github.io/TBI-HippoAtlas/
->
-> Co-corresponding authors: Kangsheng Li (ksli2013@yeah.net); Weiqiang Chen (wqchen@stu.edu.cn).
-> First author / maintainer: Jiangtao Sheng (jtsheng@stu.edu.cn).
+> - **Live WebGL Database**: https://sjt503.github.io/TBI-HippoAtlas/ (dedicated portal repository: https://github.com/SJT503/TBI-HippoAtlas)
+> - **NCBI GEO Accession**: **GSE333879** (https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE333879; BioProject `PRJNA1473151`; `GSM9776429` [Sham], `GSM9776430` [CCI_Scr], `GSM9776431` [CCI_TGFbetaR1_KO])
+> - **Zenodo Archives**: Concept Record https://zenodo.org/records/20508985 (initial v2.0.0 script snapshot: https://zenodo.org/records/24588468)
 
-## What this repository contains
+## Repository Contents (`v2.1.0`)
 
-All analysis scripts used to produce the Technical Validation figures and tables
-of the Data Descriptor, plus utilities for building the GEO submission package.
+- `offline_portal/` — Complete zero-backend HTML5/CSS3/ES6+ WebGL portal (`index.html`, `app.js`, `styles.css`, local `plotly.min.js`) and all five verified multi-library RFC-8259 JSON bundles (`cells_35047.json`, `featureplot_44genes.json`, `genes_32285.json`, `translational_bundle.json`, `qc_bundle.json`).
+  - **Offline launch**: `python3 -m http.server 8080 --directory offline_portal` and open `http://127.0.0.1:8080/`.
+- `processed_tables/` — Expanded 24-column per-nucleus and trisynaptic subfield metadata (`per_nucleus_metadata_v2_24col.csv.gz`), excitatory subfield scores (`per_nucleus_subregion.csv.gz`), 32,285-feature lineage detection tables (`gene_by_celltype_detection.csv.gz`), and explicit dual-denominator pseudobulk count matrices:
+  - `pseudobulk_by_condition.csv.gz` — Summed across **all 39,465 Cell Ranger v7.1.0 EmptyDrops-called barcodes** (`Sham = 70,912,993`, `CCI_Scr = 65,917,051`, `CCI_TGFbetaR1_KO = 74,108,257`; total `210,938,301` UMIs; matches primary Cell Ranger library matrices in GEO `GSE333879`).
+  - `pseudobulk_by_condition_postqc_35047.csv.gz` & `pseudobulk_by_condition_celltype.csv.gz` — Summed strictly across the **35,047 post-QC annotated nuclei** (`Sham = 55,368,074`, `CCI_Scr = 52,715,383`, `CCI_TGFbetaR1_KO = 55,547,437`; total `163,630,894` UMIs; exact gene-by-library parity between the two post-QC files).
+- `results_tables/` — Verified primary CSV outputs underpinning Tables S1–S8 (`qc_tables/` and `jtm_v4/`).
+- `scripts/` — Whitelisted R and Python pipelines (`00_gates.R`, `01..09`, `14..16`, `29..30`, `40a_pack_web_atlas_data.py`, `49_build_bmc_genomics_v6.py`, `51_recompute_upstream_and_pack_portal_v6.py`). Internal editorial/pre-submission compliance scripts are kept outside the public release.
+- `manuscript_sources/` — Canonical *BMC Genomics* manuscript text source (`bmc_genomics_v6_content.py`), `MANUSCRIPT_STATE.json`, and SHA-256-bound `numbers_ledger.csv`.
+- `SHA256SUMS.txt` — Cryptographic SHA-256 manifest for every file in the release.
 
-The scripts read the released GEO dataset (filtered Cell Ranger output and the
-integrated Seurat object) and reproduce every per-library QC table, every
-descriptor figure, and the per-nucleus metadata file released with the data.
+## Reproducing Upstream Bundles from Public Archives (`geo_cache/`)
 
-## Repository layout
+To re-run `scripts/51_recompute_upstream_and_pack_portal_v6.py` from raw public archives, download the following external files into `./geo_cache/` (or set `TBI_GEO_CACHE`):
+1. **NCBI GEO `GSE333879`** (`GSM9776429`, `GSM9776430`, `GSM9776431` Cell Ranger MEX files renamed to `{Sham,CCI_Scr,CCI_TGFbetaR1_KO}_{barcodes.tsv.gz,features.tsv.gz,matrix.mtx.gz}`).
+2. **NCBI GEO `GSE74985`** (`GSE74985_genes.fpkm_tracking.gz`, Hipposeq bulk reference).
+3. **Human Protein Atlas v24** (`rna_single_cell_type.tsv` extracted from `https://www.proteinatlas.org/download/tsv/rna_single_cell_type.tsv.zip` as `hpa_rna_single_cell_type.tsv`).
 
-```
-code_repo/
-├── README.md             # this file
-├── LICENSE               # MIT
-├── scripts/
-│   ├── 00_gates.R                       # gate library — definitive RDS loader + 5 entry checks
-│   ├── 01_inspect_atlas.R               # one-off atlas structure probe
-│   ├── 02_B1_B6_qc_metrics.R            # per-library QC summary + correlation metrics
-│   ├── 03_B5_marker_validation.R        # canonical-marker validation of 7 cell types
-│   ├── 04_B2_B3_doublet_ambient.R       # scDblFinder + decontX re-assessment
-│   ├── 05_B4_seq_metrics.R              # parse Cell Ranger metrics; backfill QC table
-│   ├── 07_figures_descriptor.R          # main Figures 1–4 + Suppl S1–S2 (publication-grade)
-│   ├── 08_critical_checks.R             # Tgfbr1-by-celltype + Pericyte purity audit
-│   ├── 09_figS3_Tgfbr1.R                # Suppl Figure S4 (Tgfbr1 by celltype)
-│   ├── 10_inspect_astrocyte.R           # astrocyte_v2_unified structure probe
-│   ├── 11_supp_astrocyte_subclusters.R  # Suppl Figure S3 (astrocyte subclusters)
-│   ├── 12_crop_fig4_4_BC.py             # (utility) render thesis page
-│   ├── 13_crop_BC_panels.py             # (utility) crop image
-│   ├── 14_extract_geo_processed.py      # build the GEO submission package from Novogene Result.zip
-│   ├── 15_export_pernucleus_metadata.R  # export per_nucleus_metadata.csv for GEO release
-│   ├── 16_check_novogene_software.py    # (utility) inspect Novogene software_list
-│   └── 17_md_to_docx.R                  # (utility) MD → DOCX for journal submission
-```
+## Multi-Library Barcode Bijection Note
 
-## Software environment
-
-All analyses ran on Windows 11, R 4.5.3 (Git Bash with Rscript), Python 3.14.
-
-### R packages (Bioconductor 3.21)
-
-| Package      | Version  | Use                                       |
-|--------------|----------|-------------------------------------------|
-| Seurat       | 4.1.3*   | atlas object (Novogene-produced)          |
-| Seurat       | 5.5.0    | re-analysis (load + auxiliary computation) |
-| scDblFinder  | 1.24.10  | doublet re-assessment                     |
-| decontX      | 1.8.0    | ambient RNA estimation                    |
-| SingleR      | 2.12.0   | independent cell-type cross-check         |
-| celldex      | 1.20.0   | MouseRNAseqData reference for SingleR     |
-| ggplot2      | 3.5+     | figures                                   |
-| patchwork    | 1.x      | multi-panel figure composition            |
-| reshape2     | 1.4+     | matrix → long format                      |
-
-\* The released Seurat object was created with Seurat v4.1.3 (Novogene
-processing); our re-analysis loads it under Seurat v5.5.0 which preserves the
-v4-style assays/slots.
-
-### Python packages
-
-| Package        | Version | Use                                   |
-|----------------|---------|---------------------------------------|
-| PyMuPDF (fitz) | 1.27+   | PDF rendering for figure provenance   |
-| python-docx    | 1.2     | docx utilities                        |
-| pypandoc       | 1.17    | markdown → docx conversion            |
-| Pillow         | 10+     | image cropping                        |
-
-## Reproduce the analysis
-
-1. **Get the data from GEO** (GSE333879). Download the three per-library
-   `filtered_feature_bc_matrix/` triplets and the integrated Seurat object
-   (released as supplementary file with the Series record). Place them so that
-   `scripts/00_gates.R`'s `.SEURAT_DIR` resolves to the directory containing
-   the released Seurat object.
-2. **Set working directory** to `scripts/`.
-3. **Run scripts in numerical order**:
-   - `01_inspect_atlas.R` — confirms the gate's expected structure
-   - `02_B1_B6_qc_metrics.R` — Tables / Figure 3 inputs
-   - `03_B5_marker_validation.R` — Figure 2 marker panels
-   - `04_B2_B3_doublet_ambient.R` — Figure 4 inputs
-   - `05_B4_seq_metrics.R` — Table 2 (sequencing metrics from Novogene)
-   - `07_figures_descriptor.R` — composes Figures 1–4 + Suppl S1–S2
-   - `08_critical_checks.R` — Tgfbr1 / Pericyte audits
-   - `09_figS3_Tgfbr1.R` — Supplementary Figure S4
-   - `11_supp_astrocyte_subclusters.R` — Supplementary Figure S3
-   - `15_export_pernucleus_metadata.R` — re-creates `per_nucleus_metadata.csv`
-
-The numbered prefixes are the order in which the scripts were developed; gates
-in `00_gates.R` enforce the same five entry checks (cell count, group
-completeness, annotation completeness, purity, source-path) for every script
-that loads a definitive RDS.
+Each per-sample Cell Ranger `v7.1.0` filtered matrix in GEO (`GSM9776429`, `GSM9776430`, `GSM9776431`) uses `-1` barcode suffixes, whereas integrated 35,047-nucleus metadata uses `-3` (`Sham`), `-1` (`CCI_Scr`), and `-2` (`CCI_TGFbetaR1_KO`). Always join per-nucleus counts by `(library, stripped_barcode)` (implemented in `scripts/40a_pack_web_atlas_data.py`, `scripts/51_recompute_upstream_and_pack_portal_v6.py`, and Module 5 starter templates).
 
 ## License
 
-MIT — see `LICENSE`.
-
-## Citation
-
-If you use this code or web resource, please cite *TBI-HippoAtlas: a single-nucleus and translational reference atlas of the chronic post-traumatic mouse hippocampus* (Sheng *et al.*; NCBI GEO **GSE333879**).
-
-## Contact
-
-Co-corresponding authors:
-- Kangsheng Li — ksli2013@yeah.net
-- Weiqiang Chen — wqchen@stu.edu.cn
-
-Data submitter / first author:
-- Jiangtao Sheng — jtsheng@stu.edu.cn
+- Analysis & web application code: **MIT License** (`LICENSE`)
+- Processed database tables & JSON bundles: **CC0 1.0 Universal**

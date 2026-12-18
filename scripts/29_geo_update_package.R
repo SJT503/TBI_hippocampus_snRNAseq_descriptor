@@ -52,7 +52,5 @@ writeLines(c(
  "   (subregion label, z_DG/z_CA3/z_CA2/z_CA1 marker scores, z_margin; Unassigned where below thresholds).",
  "2. pseudobulk_by_condition.csv — per-gene summed counts per library (3 columns), CSV for direct use.",
  "3. pseudobulk_by_condition_celltype.csv — per-gene summed counts per library x cell type (21 columns).",
- "Validation-image files (in-vitro sgRNA screening Western blots; in-vivo HA-tag and TGF-betaRI IF) will be",
- "added in the same update once final high-resolution versions are supplied. [PENDING-IMAGES]"
 ), file.path(outdir,"README_UPDATE.txt"))
 cat("DONE ->", normalizePath(outdir), "\n")

@@ -7,7 +7,7 @@ PROJ <- normalizePath("..")
 TAB  <- file.path(PROJ, "results", "qc_tables")
 
 REPORT_TXT <- file.path(
-  "D:/2026-04-24/new-chat-2/TBI_astrocyte_scst_project/novogene_data",
+  Sys.getenv("TBI_HIPPOATLAS_NOVOGENE_DIR", "../novogene_data"),
   "单细胞核测序/数据",
   "Report-X101SC24097123-Z01-J001-B1-1_20241019005301 (1)",
   "Report-X101SC24097123-Z01-J001-B1-1/src/file/all_metrics_summary.txt")

@@ -1,0 +1,4 @@
+"Group","Astrocytes","Excitatory","Inhibitory","Microglia","Oligodendrocytes","OPCs","Pericyte","Total"
+"Sham",210,6996,1128,671,1957,311,105,11378
+"CCI_Scr",147,3235,1074,494,1631,184,80,6845
+"CCI_TGFbetaR1_KO",681,7900,2537,990,4059,493,164,16824

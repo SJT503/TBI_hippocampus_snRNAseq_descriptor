@@ -1,3 +1,4 @@
+import os
 # 14_extract_geo_processed.py — 从 Result.zip 抽取 GEO 投稿需要的 processed 文件
 # 子项目 2 · 2026-05-21
 # 抽取每组的 filtered_feature_bc_matrix（barcodes/features/matrix.mtx.gz）+ .h5 + metrics_summary.csv + web_summary.html
@@ -6,8 +7,8 @@ import zipfile, os, shutil, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 from pathlib import Path
 
-ZIP = r"F:\单细胞核测序 原始数据（朱丽红）\X101SC24097123-Z01-J001-B1-1_10X_release_20241019\Result-X101SC24097123-Z01-J001-B1-1.20241019.zip"
-OUT = r"D:\2026-04-24\new-chat-2\TBI_astrocyte_scst_project\SciData_descriptor\geo_submission\processed"
+ZIP = os.environ.get("TBI_HIPPOATLAS_DATA_PATH", "./data")
+OUT = os.environ.get("TBI_HIPPOATLAS_DATA_PATH", "./data")
 SAMPLES = ["Sham", "CCI_Scr", "CCI_TGFbetaR1_KO"]
 PREFIX = "Result-X101SC24097123-Z01-J001-B1-1"
 

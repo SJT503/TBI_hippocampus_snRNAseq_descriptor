@@ -1,0 +1,5 @@
+"Group","Nuclei_preQC","Nuclei_postQC","Median_genes","Mean_genes","Median_UMI","Mean_UMI","Median_pct_mt","Mean_pct_mt","Pct_nuclei_mt_gt5","Pct_nuclei_mt_gt10","Median_pct_ribo","QC_retention_pct"
+"Sham",12539,11378,2048,2099,3894,4866,0.059,0.21,0.29,0.04,0.346,90.74
+"CCI_Scr",7442,6845,2801,2768,6215,7701,0.019,0.09,0.1,0.04,0.322,91.98
+"CCI_TGFbetaR1_KO",19484,16824,1441,1633,2369,3301,0.105,0.324,0.49,0.08,0.44,86.35
+"All",39465,35047,1792,2006,3223,4669,0.063,0.241,0.35,0.06,0.38,88.81

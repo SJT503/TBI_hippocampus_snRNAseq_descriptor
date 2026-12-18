@@ -51,7 +51,7 @@ for (gn in c("Gfap","Aqp4","Snap25","Syt1","Plp1","Mbp","P2ry12","Hexb")) {
   cat(gn, " top3 pct_detected:", paste(sprintf("%s=%.2f%%", names(top), top), collapse=", "), "\n")
 }
 
-# README_UPDATE 同步(4 个文件全列, 保持与 29 号的 [PENDING-IMAGES] 注记一致)
+# README_UPDATE 同步(4 个核心派生表全列)
 writeLines(c(
  "GSE333879 supplementary update (2026-08-24 revision)",
  "1. per_nucleus_metadata_v2.csv  — adds hippocampal-subregion annotation for excitatory nuclei",
@@ -61,7 +61,5 @@ writeLines(c(
  "3. pseudobulk_by_condition_celltype.csv — per-gene summed counts per library x cell type (21 columns).",
  "4. gene_by_celltype_detection.csv — per-gene lookup across 7 cell types pooled over all libraries",
  "   (32,285 genes x 7 types: percent of nuclei detecting the gene, and mean UMI counts per nucleus).",
- "Validation-image files (in-vitro sgRNA screening Western blots; in-vivo HA-tag and TGF-betaRI IF) will be",
- "added in the same update once final high-resolution versions are supplied. [PENDING-IMAGES]"
 ), file.path(outdir,"README_UPDATE.txt"))
 cat("\nDONE ->", normalizePath(file.path(outdir,"gene_by_celltype_detection.csv")), "\n")

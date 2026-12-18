@@ -1,0 +1,8 @@
+Curated_Cell_Class,Adipocytes,Astrocytes,B cells,Endothelial cells,Epithelial cells,Fibroblasts,Granulocytes,Macrophages,Microglia,Monocytes,NK cells,Neuron,Oligodendrocytes,T cells,Total_Curated
+Astrocytes,0,1019,0,0,6,0,0,0,0,0,0,13,0,0,1038
+Excitatory,0,0,0,0,0,0,0,0,3,0,0,18123,5,0,18131
+Inhibitory,0,0,0,0,0,0,0,0,0,0,0,4739,0,0,4739
+Microglia,0,0,0,0,0,0,1,6,2089,0,0,11,48,0,2155
+OPCs,0,47,0,0,0,0,0,0,2,0,0,859,80,0,988
+Oligodendrocytes,0,0,0,0,0,0,0,0,0,0,0,27,7620,0,7647
+Vascular/Mural,1,75,8,60,7,101,0,0,7,2,4,49,22,13,349

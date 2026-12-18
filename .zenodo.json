@@ -1,6 +1,6 @@
 {
-  "title": "TBI-HippoAtlas: analysis code and web platform for the chronic post-traumatic mouse hippocampal single-nucleus and translational reference atlas",
-  "description": "Reproducible R and Python analysis pipeline and interactive web platform source code for TBI-HippoAtlas (companion to NCBI GEO dataset GSE333879, chronic 30-day post-CCI mouse hippocampal single-nucleus RNA-seq atlas).",
+  "title": "TBI-HippoAtlas (v2.1.0): reproducible analysis pipeline, processed tables, and offline WebGL database for the chronic post-traumatic mouse hippocampus",
+  "description": "Whitelisted v2.1.0 reproducible R/Python analysis scripts, expanded 24-column per-nucleus and subfield metadata, pseudobulk count matrices, verified QC/translational benchmark tables, and complete zero-backend offline WebGL portal for TBI-HippoAtlas (BMC Genomics Database article; companion to NCBI GEO GSE333879).",
   "license": "mit-license",
   "upload_type": "software",
   "access_right": "open",
@@ -45,5 +45,6 @@
       "name": "Chen, Weiqiang",
       "affiliation": "Department of Neurosurgery, First Affiliated Hospital of Shantou University Medical College, Shantou, Guangdong, China"
     }
-  ]
+  ],
+  "version": "2.1.0"
 }

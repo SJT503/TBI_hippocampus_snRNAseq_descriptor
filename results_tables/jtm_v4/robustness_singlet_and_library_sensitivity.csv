@@ -1,0 +1,7 @@
+Subset_ID,Total_Nuclei,220_Marker_Tau_Median,220_Marker_Tau_Spearman_vs_FullAtlas,S100b_OPCs_Pct,S100b_Astrocytes_Pct,S100b_OPC_gt_Astrocyte_Confirmed,Mapt_Oligodendrocytes_Pct,Mapt_Excitatory_Pct,Gfap_Astrocytes_Pct,Trem2_Microglia_Pct
+All_PostQC_35047,35047,0.9328,1.0,18.52,11.37,True,82.16,73.57,16.09,48.54
+Singlets_scDblFinder_32241,32241,0.9433,0.9733,17.52,11.42,True,81.67,72.0,16.05,48.26
+NonTargeted_Sham_plus_CCIScr_18223,18223,0.9342,0.9852,22.42,13.17,True,88.27,79.36,21.29,50.3
+Singlets_NonTargeted_16504,16504,0.9458,0.9559,20.19,13.75,True,87.88,77.88,21.56,49.77
+Sham_Only_11378,11378,0.9421,0.9613,16.72,10.0,True,84.41,73.97,19.52,43.37
+CCI_Scr_Only_6845,6845,0.9286,0.9674,32.07,17.69,True,92.89,91.0,23.81,59.72

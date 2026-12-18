@@ -1,0 +1,20 @@
+{
+  "version": "v6.2",
+  "track": "database_article",
+  "target_journal": "BMC Genomics",
+  "story_contract": {
+    "locked_title": "TBI-HippoAtlas: a single-nucleus transcriptomic and translational biomarker database of the chronic post-traumatic mouse hippocampus",
+    "conflict": "Hippocampal circuit remodeling drives chronic cognitive disability after TBI, yet enzymatic whole-cell dissociation shears fragile adult pyramidal neurons and existing neurotrauma resources lack an interactive, human-validated nuclear database and empirical lineage-aware QC/transgene capture bounds for the chronically injured hippocampus.",
+    "discovery": "TBI-HippoAtlas integrates 35,047 nuclei across 32,285 features (18,223-nucleus non-Tgfbr1-targeted Sham + CCI_Scr core and 16,824-nucleus CCI_TGFbetaR1_KO targeted cohort) preserving 65.3% adult trisynaptic neurons validated against Hipposeq (1,148 primary, 2,707 externally selected, and 2,698 anchor-excluded panels), mapping parenchymal origins of 12 TBI biomarkers (higher OPC vs astrocyte nuclear S100b alongside pan-macroglial human S100B, and oligodendrocyte-highest Mapt replicated in adult human MAPT) and 220 Open Targets markers (74.5% human brain lineage match; 35 clinical-stage, 25 neurological), and establishing lineage-aware UMI retention and 516.6M-read 3' AAV-CRISPR bounds.",
+    "significance": "Freely accessible at https://sjt503.github.io/TBI-HippoAtlas/ (portal repository SJT503/TBI-HippoAtlas; GEO GSE333879; analysis pipeline SJT503/TBI_hippocampus_snRNAseq_descriptor archived under Zenodo concept record 20508985), TBI-HippoAtlas delivers an open cross-species cellular, biomarker, and quality-control database for chronic neurotrauma research."
+  },
+  "journal_style_contract": {
+    "journal_name": "BMC Genomics",
+    "article_type": "Database article",
+    "citation_style": "vancouver_bracketed",
+    "supp_prefix": "Additional_file_",
+    "declarations_in_body": true,
+    "abstract_max_words": 250,
+    "figure_max_width_mm": 170.0
+  }
+}

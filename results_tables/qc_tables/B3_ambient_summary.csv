@@ -1,0 +1,5 @@
+"Group","n","mean_contam_pct","median_contam_pct","pct_cells_contam_gt20"
+"Sham",11378,13.62,5.59,20.95
+"CCI_Scr",6845,11.77,4.97,18
+"CCI_TGFbetaR1_KO",16824,12.28,5.81,16.69
+"All",35047,12.61,5.62,18.33

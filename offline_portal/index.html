@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TBI-HippoAtlas | Chronic Post-Traumatic Mouse Hippocampal Single-Nucleus &amp; Translational Reference Database</title>
+  <link rel="stylesheet" href="styles.css?v=2.1.1" />
+  <script src="plotly.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">
+          TBI-HippoAtlas
+          <span class="brand-badge">v2.1 · GSE333879</span>
+        </div>
+        <div class="brand-subtitle">
+          Single-Nucleus &amp; Human-Translational Reference Database of the Chronic (30-Day) Post-Traumatic Mouse Hippocampus
+        </div>
+      </div>
+      <div class="ext-links">
+        <a class="ext-pill" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE333879" target="_blank" rel="noopener">NCBI GEO: GSE333879</a>
+        <a class="ext-pill" href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1473151" target="_blank" rel="noopener">BioProject: PRJNA1473151</a>
+        <a class="ext-pill" href="https://zenodo.org/records/20508985" target="_blank" rel="noopener">Zenodo Archive</a>
+        <a class="ext-pill" href="https://github.com/SJT503/TBI-HippoAtlas" target="_blank" rel="noopener">Portal Repo</a>
+        <a class="ext-pill" href="https://github.com/SJT503/TBI_hippocampus_snRNAseq_descriptor" target="_blank" rel="noopener">Pipeline Repo</a>
+        <button id="btn-share-url" class="ext-pill btn-pill" type="button">Copy Share Link</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-val">35,047</div>
+        <div class="kpi-lbl">Quality-Controlled Hippocampal Nuclei (30 dpi)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">65.3%</div>
+        <div class="kpi-lbl">Neuronal Nuclei (CA1–3/DG &amp; Inhibitory)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">27,371 / 32,285</div>
+        <div class="kpi-lbl">Detected Genes / Total mm10-2020-A Features</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">16,458</div>
+        <div class="kpi-lbl">1:1 Ortholog Features (16,428 Unique HGNC)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">220</div>
+        <div class="kpi-lbl">Open Targets v26.09 Annotated Lineage Markers</div>
+      </div>
+    </section>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-atlas">1. Atlas &amp; Subfield Explorer</button>
+      <button class="tab-btn" data-tab="tab-gene">2. Gene &amp; Subfield Query (32,285 Features)</button>
+      <button class="tab-btn" data-tab="tab-trans">3. Translational Biomarkers &amp; Druggability</button>
+      <button class="tab-btn" data-tab="tab-qc">4. snRNA-seq QC &amp; Capture Workbench</button>
+      <button class="tab-btn" data-tab="tab-export">5. Reference Export &amp; Interoperability</button>
+    </nav>
+
+    <!-- MODULE 1: ATLAS EXPLORER -->
+    <section id="tab-atlas" class="tab-panel active">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-title">Embedding Controls</div>
+          <div class="card-desc">Explore all 35,047 pooled hippocampal nuclei in WebGL space across curated annotations, subfields, and single-nucleus expression.</div>
+          <div class="control-group">
+            <label for="sel-proj">Embedding Coordinates</label>
+            <select id="sel-proj">
+              <option value="umap">UMAP (30 CCA-Integrated PCs)</option>
+              <option value="tsne">t-SNE (30 CCA-Integrated PCs)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="sel-color">Annotation / Single-Nucleus Overlay</label>
+            <select id="sel-color">
+              <option value="ct">7 Curated Major Cell Classes (Okabe-Ito)</option>
+              <option value="sub">Excitatory Subfields (DG / CA3 / CA2 / CA1)</option>
+              <option value="fp">Single-Nucleus Gene Expression (FeaturePlot)</option>
+              <option value="sr">Independent SingleR Reference Labels</option>
+              <option value="lib">Library (Sham / CCI_Scr / CCI_TGFbetaR1_KO)</option>
+              <option value="dbl">Residual Multiplet Flag (scDblFinder)</option>
+              <option value="dec">Ambient RNA Contamination % (decontX)</option>
+              <option value="umi">Sequencing Depth: log10(UMIs)</option>
+            </select>
+          </div>
+          <div id="fp-gene-wrap" class="control-group" style="display:none;">
+            <label for="sel-fp-gene">Single-Nucleus FeaturePlot Gene (44 Curated Genes, log1p CP10K)</label>
+            <select id="sel-fp-gene">
+              <optgroup label="Canonical Lineage &amp; Mural Markers">
+                <option value="Slc17a7">Slc17a7 (Excitatory)</option>
+                <option value="Satb2">Satb2 (Excitatory)</option>
+                <option value="Gad1">Gad1 (Inhibitory)</option>
+                <option value="Gad2">Gad2 (Inhibitory)</option>
+                <option value="Aqp4">Aqp4 (Astrocytes)</option>
+                <option value="Slc1a3">Slc1a3 (Astrocytes)</option>
+                <option value="Plp1">Plp1 (Oligodendrocytes)</option>
+                <option value="Mbp">Mbp (Oligodendrocytes)</option>
+                <option value="Pdgfra">Pdgfra (OPCs)</option>
+                <option value="Cspg4">Cspg4 (OPCs)</option>
+                <option value="Csf1r">Csf1r (Microglia)</option>
+                <option value="Hexb">Hexb (Microglia)</option>
+                <option value="Rgs5">Rgs5 (Pericytes)</option>
+                <option value="Col1a1">Col1a1 (VLMC / Fibroblasts)</option>
+                <option value="Flt1">Flt1 (Endothelial)</option>
+              </optgroup>
+              <optgroup label="Trisynaptic Hippocampal Subfields">
+                <option value="Prox1">Prox1 (DG)</option>
+                <option value="C1ql2">C1ql2 (DG)</option>
+                <option value="Grik4">Grik4 (CA3)</option>
+                <option value="Car12">Car12 (CA3)</option>
+                <option value="Amigo2">Amigo2 (CA2)</option>
+                <option value="Rgs14">Rgs14 (CA2)</option>
+                <option value="Wfs1">Wfs1 (CA1)</option>
+                <option value="Fibcd1">Fibcd1 (CA1)</option>
+              </optgroup>
+              <optgroup label="Clinical &amp; Exploratory TBI Biomarkers">
+                <option value="Gfap">Gfap / GFAP (Tier A)</option>
+                <option value="Uchl1">Uchl1 / UCHL1 (Tier A)</option>
+                <option value="Nefl">Nefl / NEFL (Tier A)</option>
+                <option value="Mapt" selected>Mapt / MAPT (Tier A)</option>
+                <option value="S100b">S100b / S100B (Tier A)</option>
+                <option value="Eno2">Eno2 / ENO2 (Tier A)</option>
+                <option value="Aldoc">Aldoc / ALDOC (Tier B)</option>
+                <option value="Fabp7">Fabp7 / FABP7 (Tier B)</option>
+                <option value="Chil1">Chil1 / CHI3L1 (Tier B)</option>
+                <option value="Trem2">Trem2 / TREM2 (Tier B)</option>
+                <option value="Pdgfrb">Pdgfrb / PDGFRB (Tier B)</option>
+                <option value="Nefh">Nefh / NEFH (Tier B)</option>
+              </optgroup>
+              <optgroup label="CNS Clinical Drug Targets (Open Targets)">
+                <option value="Grin2a">Grin2a / GRIN2A (CNS Ph4)</option>
+                <option value="Grin2b">Grin2b / GRIN2B (CNS Ph4)</option>
+                <option value="Gabrb3">Gabrb3 / GABRB3 (CNS Ph4)</option>
+                <option value="Cacna2d1">Cacna2d1 / CACNA2D1 (CNS Ph4)</option>
+                <option value="S1pr1">S1pr1 / S1PR1 (CNS Ph4)</option>
+                <option value="Fgfr3">Fgfr3 / FGFR3 (CNS Ph4)</option>
+                <option value="Erbb4">Erbb4 / ERBB4 (CNS Ph4)</option>
+                <option value="Pde4b">Pde4b / PDE4B (CNS Ph4)</option>
+                <option value="Pla2g7">Pla2g7 / PLA2G7 (CNS Ph3)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="control-group">
+            <label><input type="checkbox" id="chk-singlet-only" /> Module 1 view: scDblFinder singlets only (n = 32,241)</label>
+            <label style="margin-top:6px;"><input type="checkbox" id="chk-unperturbed-only" /> Module 1 view: non-Tgfbr1-targeted Sham + CCI_Scr (n = 18,223)</label>
+          </div>
+          <div id="atlas-summary-box" class="notice-box notice-teal">Loading 35,047 nuclei...</div>
+          <div class="notice-box notice-info">
+            <strong>Composite Vascular/Mural Note:</strong> The 349-nucleus Vascular/Mural class comprises 49.0% pericytes (171), 32.7% VLMC/fibroblasts (114), 18.1% endothelial cells (63), and 0.3% SMCs (1).
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span id="atlas-plot-title">Pooled 35,047-Nucleus Hippocampal Reference Atlas</span>
+          </div>
+          <div id="plot-atlas" style="width:100%;height:580px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: GENE, CROSS-SPECIES & ENRICHMENT QUERY -->
+    <section id="tab-gene" class="tab-panel">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-title">Multi-Gene, Ortholog &amp; Signature Enrichment</div>
+          <div class="card-desc">Query any of 32,285 mouse features (27,371 detected) by mouse or human HGNC symbol for dot plots, human brain comparison, and hypergeometric signature enrichment.</div>
+          <div class="control-group">
+            <label for="inp-genes">Mouse or Human Gene List (comma or space separated; up to 50 for enrichment, first 14 plotted)</label>
+            <textarea id="inp-genes" rows="3">Slc17a7, Gad1, Aqp4, Gfap, Plp1, Pdgfra, Csf1r, Pdgfrb, Rgs5, Prox1, Grik4, Amigo2, Wfs1</textarea>
+            <div class="preset-row">
+              <button class="chip-btn primary" data-preset="Slc17a7, Satb2, Gad1, Gad2, Aqp4, Slc1a3, Plp1, Mbp, Pdgfra, Csf1r, Hexb, Pdgfrb, Rgs5">7-Class Markers</button>
+              <button class="chip-btn" data-preset="Prox1, C1ql2, Gabra6, Grik4, Car12, Amigo2, Rgs14, Wfs1, Fibcd1, Pou3f1">CA1–3 / DG Subfields</button>
+              <button class="chip-btn" data-preset="Gfap, Uchl1, Nefl, Mapt, S100b, Eno2, Aldoc, Fabp7, Chil1, Trem2, Pdgfrb, Nefh">12 TBI Biomarkers</button>
+              <button class="chip-btn" data-preset="Grm5, Grin2a, Gabra5, Adora1, Slc1a2, Kcnj10, P2ry12, Csf1r, Pdgfrb, Ednrb">Druggable Targets</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button id="btn-run-gene" class="btn-action">Run Query &amp; Enrichment</button>
+            <button id="btn-dl-gene" class="chip-btn">CSV (Genes)</button>
+            <button id="btn-dl-enrich" class="chip-btn">CSV (FDR)</button>
+          </div>
+          <div id="gene-match-status" class="notice-box notice-teal" style="margin-top:10px;">Ready.</div>
+          <div class="notice-box notice-amber">
+            <strong>Gene Universe &amp; Cross-Species Scope:</strong> Detection uses <code>any(pct_detected &gt; 0)</code> across 35,047 nuclei (27,371 / 32,285 features; 24,514 under per-library post-QC <code>min.cells &ge; 3</code> union), paired with HPA v24 adult human brain single-cell profiles (13,415 mapped mouse features across 13,399 unique HGNC symbols; human Vascular/Mural = equal-weight mean of pericytes and endothelial cells) and BH-FDR signature deconvolution.
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>Cell-Class Expression Dot Plot (Pooled 35,047 Nuclei · SVG Export Ready)</span>
+            </div>
+            <div id="plot-dotplot" style="width:100%;height:315px;"></div>
+          </div>
+          <div class="grid-3equal">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title" style="font-size:13.5px;">Excitatory Subfields (DG–CA1)</div>
+              <div id="plot-subfield" style="width:100%;height:285px;"></div>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title" style="font-size:13.5px;">
+                <span>Mouse vs. Human Brain</span>
+                <select id="sel-cs-gene" class="mini-select" aria-label="Cross-species gene"></select>
+              </div>
+              <div id="plot-cross-species" style="width:100%;height:285px;"></div>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title" style="font-size:13px;">
+                <span id="lbl-third-card">Hipposeq (n = 1,148)</span>
+                <span class="subview-pills">
+                  <button type="button" id="btn-subview-hippo" class="mini-pill active">Hipposeq</button>
+                  <button type="button" id="btn-subview-enrich" class="mini-pill">Set FDR</button>
+                </span>
+              </div>
+              <div id="plot-hipposeq" style="width:100%;height:285px;"></div>
+              <div id="plot-enrich" style="width:100%;height:285px;display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: TRANSLATIONAL BROWSER -->
+    <section id="tab-trans" class="tab-panel">
+      <div class="grid-equal">
+        <div class="card">
+          <div class="card-title">Transcriptional Origin of Evidence-Graded TBI Biomarker Genes</div>
+          <div class="card-desc">
+            Yanai cell-class specificity index (&tau;) and dominant nuclear transcript expression across 35,047 chronic hippocampal nuclei.
+            Note: nuclear 3&prime; mRNA abundance reflects transcriptional origin rather than acute peripheral protein release kinetics.
+          </div>
+          <div id="plot-biomarkers" style="width:100%;height:330px;"></div>
+          <div class="data-table-wrap" style="margin-top:10px;">
+            <table class="data-table" id="tbl-biomarkers">
+              <thead>
+                <tr>
+                  <th>Mouse / Human</th>
+                  <th>Evidence Tier</th>
+                  <th>Dominant Class (&tau;)</th>
+                  <th>Peak Exc. Subfield</th>
+                  <th>Astro / OPC / Oligo / Exc %</th>
+                  <th>PMID</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Open Targets v26.09 Hippocampal Druggable Genome (220 High-&tau; Markers)</div>
+          <div class="card-desc">Filter conserved 1:1 human ortholog markers by dominant hippocampal lineage and recorded clinical development stage.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;">
+            <select id="flt-ot-ct">
+              <option value="ALL">All 7 Cell Classes</option>
+              <option value="Excitatory">Excitatory</option>
+              <option value="Inhibitory">Inhibitory</option>
+              <option value="Astrocytes">Astrocytes</option>
+              <option value="Oligodendrocytes">Oligodendrocytes</option>
+              <option value="OPCs">OPCs</option>
+              <option value="Microglia">Microglia</option>
+              <option value="Vascular/Mural">Vascular/Mural</option>
+            </select>
+            <select id="flt-ot-stage">
+              <option value="ALL">All Clinical Stages (220)</option>
+              <option value="CNS">CNS / Neurological Indications (25)</option>
+              <option value="Approved">Approved — Phase 4 (22)</option>
+              <option value="Clinical">Clinical — Phase 2–3 (13)</option>
+              <option value="Tractable">SM/AB Tractable (144)</option>
+              <option value="Untapped">Untapped Orthologs (41)</option>
+            </select>
+            <input type="text" id="flt-ot-q" placeholder="Search symbol or drug..." />
+          </div>
+          <div class="data-table-wrap" style="max-height:540px;">
+            <table class="data-table" id="tbl-ot">
+              <thead>
+                <tr>
+                  <th>Mouse &rarr; Human</th>
+                  <th>Cell Class (&tau;)</th>
+                  <th>Clinical Stage</th>
+                  <th>SM / AB</th>
+                  <th>Representative Clinical Drugs</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: QC & CAPTURE WORKBENCH -->
+    <section id="tab-qc" class="tab-panel">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-title">UMI Cutoff &amp; Library Selector</div>
+          <div class="card-desc">Inspect lineage-specific retention across continuous UMI thresholds (500–3,000 UMIs) and evaluate lineage-aware filtering trade-offs between small-transcriptome glia and neurons.</div>
+          <div class="control-group">
+            <label for="sel-qc-lib">Sequencing Library</label>
+            <select id="sel-qc-lib">
+              <option value="CCI_TGFbetaR1_KO">CCI_TGFbetaR1_KO (16,824; med 2,369 UMIs)</option>
+              <option value="All">All Pooled (35,047; med 3,223 UMIs)</option>
+              <option value="Sham">Sham (11,378; med 3,894 UMIs)</option>
+              <option value="CCI_Scr">CCI_Scr (6,845; med 6,215 UMIs)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="sel-qc-thr">Highlight Threshold on Curve</label>
+            <select id="sel-qc-thr">
+              <option value="500">&ge; 500 UMIs (Released Baseline)</option>
+              <option value="750">&gt; 750 UMIs</option>
+              <option value="1000" selected>&gt; 1,000 UMIs (Common Strict Cutoff)</option>
+              <option value="1500">&gt; 1,500 UMIs</option>
+              <option value="2000">&gt; 2,000 UMIs</option>
+              <option value="2500">&gt; 2,500 UMIs</option>
+              <option value="3000">&gt; 3,000 UMIs</option>
+            </select>
+          </div>
+          <div id="qc-readout-box" class="notice-box notice-teal"></div>
+          <div class="notice-box notice-amber">
+            <strong>Lineage-Aware QC Note:</strong> Each library represents one pooled 8-mouse capture across a 2.62-fold post-QC median UMI span. In lower-depth <code>CCI_TGFbetaR1_KO</code>, raising the threshold to &gt; 1,000 UMIs removes 82.2% (2,790 / 3,395) mature oligodendrocytes and microglia (overall median decontX 5.73% excluded vs. 5.86% retained), whereas low-UMI neuronal droplets show higher decontX (20.22% vs. 6.62% in excitatory; 26.47% vs. 13.51% in inhibitory), supporting lineage-stratified QC.
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-title">Lineage-Specific Retention Curves Across UMI Cutoffs (500 to 3,000 UMIs)</div>
+            <div id="plot-umi-curve" style="width:100%;height:340px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">3&prime; Viral-CRISPR Capture Sensitivity Benchmark (3,589-bp Transcribed Unit + 23-mer Scan)</div>
+            <div class="card-desc">
+              Cell Ranger v7.1.0 re-alignment against <code>mm10-2020-A + NLS-SaCas9-NLS-3xHA-bGHpA</code> (3,589-bp transcribed unit) and bidirectional 23-mer scan across all 516,564,586 Read-2 sequences (16 directional target probes + 4 directional chrM control probes).
+            </div>
+            <div class="data-table-wrap" style="max-height:250px;">
+              <table class="data-table" id="tbl-kmer">
+                <thead>
+                  <tr>
+                    <th>Probe ID</th>
+                    <th>Position (nt)</th>
+                    <th>Dist to AATAAA</th>
+                    <th>23-mer Sequence</th>
+                    <th>Region</th>
+                    <th>Hits / 516,564,586 R2</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5: EXPORT & INTEROPERABILITY -->
+    <section id="tab-export" class="tab-panel">
+      <div class="grid-equal">
+        <div class="card">
+          <div class="card-title">FAIR Data Repositories &amp; Direct Downloads</div>
+          <div class="card-desc">Raw sequencing reads (~216 GB), Cell Ranger v7.1.0 filtered matrices, portal JSON bundles, and reproducible analysis pipelines are distributed across permanent public repositories under CC0 / MIT terms.</div>
+          <ul style="padding-left:18px;line-height:1.9;margin-bottom:14px;">
+            <li><strong>Raw FASTQs, 10x MEX/HDF5 Matrices &amp; 18-Column Initial Metadata:</strong> <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE333879" target="_blank" rel="noopener">NCBI GEO GSE333879</a> (<code>GSM9776429–GSM9776431</code>; SRA <code>SRX33691010–SRX33691012</code>)</li>
+            <li><strong>Static WebGL Portal Source &amp; JSON Bundles:</strong> <a href="https://github.com/SJT503/TBI-HippoAtlas" target="_blank" rel="noopener">GitHub: SJT503/TBI-HippoAtlas</a> (runnable offline via <code>python -m http.server 8765</code>)</li>
+            <li><strong>Analysis Scripts, 24-Column Metadata &amp; Zenodo Archive:</strong> <a href="https://github.com/SJT503/TBI_hippocampus_snRNAseq_descriptor" target="_blank" rel="noopener">GitHub: SJT503/TBI_hippocampus_snRNAseq_descriptor</a> · <a href="https://zenodo.org/records/20508985" target="_blank" rel="noopener">Zenodo Concept Record 20508985</a> (v2.0.0 code snapshot: <a href="https://zenodo.org/records/24588468" target="_blank" rel="noopener">Record 24588468</a>)</li>
+            <li><strong>Interactive RFC-8259 JSON Bundles (Direct Download):</strong>
+              <a href="data/cells_35047.json" download>cells_35047.json</a> ·
+              <a href="data/featureplot_44genes.json" download>featureplot_44genes.json</a> ·
+              <a href="data/genes_32285.json" download>genes_32285.json</a> ·
+              <a href="data/translational_bundle.json" download>translational_bundle.json</a> ·
+              <a href="data/qc_bundle.json" download>qc_bundle.json</a>
+            </li>
+          </ul>
+          <div style="margin-bottom:12px;">
+            <button id="btn-copy-bibtex" class="chip-btn primary" type="button">Copy BibTeX Citation</button>
+            <span id="bibtex-toast" style="font-size:12px;color:#0f766e;margin-left:8px;"></span>
+          </div>
+          <div class="notice-box notice-info">
+            <strong>Long-Term Archival &amp; Maintenance Pledge:</strong> The web interface runs as a zero-backend static application on GitHub Pages and local HTTP servers, backed by a minimum 5-year active maintenance commitment (2026–2031) by the authors at Shantou University Medical College.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Multi-Library Assembly &amp; Label-Transfer Starter Code (R Seurat v5 &amp; Python Scanpy)</div>
+          <div class="card-desc">Assemble all three public GEO GSE333879 matrices via 1-to-1 <code>(library, stripped_barcode)</code> matching (full 35,047 atlas, 18,223 non-Tgfbr1-targeted core, or 16,504 singlet core):</div>
+          <pre class="code-block"># R (Seurat v5): Assemble all 3 GEO libraries via (library, barcode_prefix) bijection
+library(Seurat); library(Matrix)
+meta &lt;- read.csv("per_nucleus_metadata.csv", stringsAsFactors = FALSE)
+meta$key &lt;- paste0(meta$library, "_", sub("-\\d+$", "", meta$barcode))
+rownames(meta) &lt;- meta$key
+files &lt;- c(Sham = "GSM9776429_Sham_filtered_feature_bc_matrix.h5",
+           CCI_Scr = "GSM9776430_CCI_Scr_filtered_feature_bc_matrix.h5",
+           CCI_TGFbetaR1_KO = "GSM9776431_CCI_TGFbetaR1_KO_filtered_feature_bc_matrix.h5")
+mats &lt;- lapply(names(files), function(lb) {
+  m &lt;- Read10X_h5(files[[lb]])
+  colnames(m) &lt;- paste0(lb, "_", sub("-\\d+$", "", colnames(m)))
+  m[, meta$key[meta$library == lb], drop = FALSE]
+})
+ref &lt;- CreateSeuratObject(counts = do.call(cbind, mats)[, meta$key], meta.data = meta)
+# Non-Tgfbr1-targeted core = 18,223 nuclei; intersected with singlets = 16,504 (10,251 + 6,253)
+ref_core &lt;- subset(ref, subset = scDblFinder_class == "singlet" &amp; library %in% c("Sham", "CCI_Scr"))
+ref_core &lt;- NormalizeData(ref_core) |&gt; FindVariableFeatures() |&gt; ScaleData() |&gt; RunPCA()
+anchors  &lt;- FindTransferAnchors(reference = ref_core, query = query_obj, dims = 1:30)
+query_obj &lt;- AddMetaData(query_obj, TransferData(anchorset = anchors, refdata = ref_core$novogene_celltype))
+
+# Python (Scanpy / AnnData): Assemble 3 libraries with strict barcode verification
+import scanpy as sc, anndata as ad, pandas as pd
+meta = pd.read_csv("per_nucleus_metadata.csv")
+meta["key"] = meta["library"] + "_" + meta["barcode"].str.replace(r"-\d+$", "", regex=True)
+meta = meta.set_index("key")
+adatas = []
+for lb, fn in [("Sham", "GSM9776429_Sham_filtered_feature_bc_matrix.h5"),
+               ("CCI_Scr", "GSM9776430_CCI_Scr_filtered_feature_bc_matrix.h5"),
+               ("CCI_TGFbetaR1_KO", "GSM9776431_CCI_TGFbetaR1_KO_filtered_feature_bc_matrix.h5")]:
+    a = sc.read_10x_h5(fn); a.var_names_make_unique()
+    a.obs_names = lb + "_" + a.obs_names.str.replace(r"-\d+$", "", regex=True)
+    adatas.append(a[meta.index[meta["library"] == lb]].copy())
+atlas = ad.concat(adatas, join="inner")[meta.index].copy()
+atlas.obs = meta.copy()
+ad_core = atlas[(atlas.obs["scDblFinder_class"] == "singlet") &amp; (atlas.obs["library"].isin(["Sham", "CCI_Scr"]))].copy()</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Citation:</strong> Sheng J*, Zhu L, Liu X, Lin R, Li K*, Chen W*. <em>TBI-HippoAtlas: a single-nucleus transcriptomic and translational biomarker database of the chronic post-traumatic mouse hippocampus</em> (NCBI GEO: GSE333879; Zenodo: https://zenodo.org/records/20508985).
+    </div>
+    <div>
+      Maintained by Department of Microbiology &amp; Immunology and First Affiliated Hospital, Shantou University Medical College (2026–2031). Open Targets Platform v26.09 (CC0) &amp; HPA v24.
+    </div>
+  </footer>
+
+  <script src="app.js?v=2.1.1"></script>
+</body>
+</html>

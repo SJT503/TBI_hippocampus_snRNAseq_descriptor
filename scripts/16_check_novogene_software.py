@@ -1,3 +1,4 @@
+import os
 # 16_check_novogene_software.py — 探查诺禾报告里的软件版本
 # 子项目 2 · 2026-05-21
 
@@ -5,7 +6,7 @@ import sys, os, re, zipfile, shutil
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 # 1. software_list.xls (实为 HTML 伪装)
-xls = r"D:\2026-04-24\new-chat-2\TBI_astrocyte_scst_project\novogene_data\单细胞核测序\数据\Report-X101SC24097123-Z01-J001-B1-1_20241019005301 (1)\Report-X101SC24097123-Z01-J001-B1-1\src\images\software_list.xls"
+xls = os.environ.get("TBI_HIPPOATLAS_DATA_PATH", "./data")
 print("=== software_list.xls 原始内容 ===")
 try:
     raw = open(xls, 'rb').read()
@@ -16,8 +17,8 @@ except Exception as e:
 
 # 2. Readme.pdf in Result.zip
 print("\n=== 抽 Result.zip 中的 Readme.pdf ===")
-ZIP = r"F:\单细胞核测序 原始数据（朱丽红）\X101SC24097123-Z01-J001-B1-1_10X_release_20241019\Result-X101SC24097123-Z01-J001-B1-1.20241019.zip"
-OUT_DIR = r"D:\2026-04-24\new-chat-2\TBI_astrocyte_scst_project\SciData_descriptor\refs"
+ZIP = os.environ.get("TBI_HIPPOATLAS_DATA_PATH", "./data")
+OUT_DIR = os.environ.get("TBI_HIPPOATLAS_DATA_PATH", "./data")
 os.makedirs(OUT_DIR, exist_ok=True)
 target = os.path.join(OUT_DIR, "novogene_Readme.pdf")
 with zipfile.ZipFile(ZIP, 'r') as z:

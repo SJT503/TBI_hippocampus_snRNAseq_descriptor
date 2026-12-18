@@ -1,0 +1,9 @@
+Spiked_SaCas9_3Prime_Reads,Background_Real_KO_R2_Reads,Equivalent_Fraction_ppm,Detected_SACAS9_3P_3336_F,Detected_SACAS9_3P_3430_F,Empirical_Recall_Pct,False_Positive_Hits
+0,1000000,0.0,0,0,,0
+1,1000000,1.0,1,1,100.0,0
+2,1000000,2.0,2,2,100.0,0
+5,1000000,5.0,5,5,100.0,0
+10,1000000,10.0,10,10,100.0,0
+25,1000000,25.0,25,25,100.0,0
+50,1000000,50.0,50,50,100.0,0
+100,1000000,100.0,100,100,100.0,0

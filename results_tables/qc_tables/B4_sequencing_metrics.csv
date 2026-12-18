@@ -1,0 +1,4 @@
+"Group","Estimated_cells_preQC","Number_of_reads","Mean_reads_per_cell","Valid_barcodes_pct","Sequencing_saturation_pct","Q30_barcode_pct","Q30_RNA_read_pct","Q30_UMI_pct","Reads_mapped_genome_pct","Reads_conf_genome_pct","Reads_conf_intronic_pct","Reads_conf_exonic_pct","Reads_conf_transcriptome_pct","Fraction_reads_in_cells_pct","Total_genes_detected","Median_genes_per_cell_CR","Median_UMI_per_cell_CR"
+"Sham",12539,491994252,39237,90.3,52.5,97.2,95.5,97.9,94.3,93.1,70.2,17.8,35.4,91.9,26065,2207,4341
+"CCI_Scr",7442,485905155,65292,91.3,63.5,97.6,95.4,98,95,93.9,70.2,18.3,42.3,93.8,26018,2988,7024
+"CCI_TGFbetaR1_KO",19484,516564586,26512,90,50.9,97.2,94.9,97.8,92.7,91.5,67.5,18.9,34.3,91,26589,1601,2717

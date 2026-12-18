@@ -4,7 +4,7 @@
 
 suppressPackageStartupMessages(library(Seurat))
 
-rds <- "D:/2026-04-24/new-chat-2/TBI_astrocyte_scst_project/wet_lab_data/results/seurat/novogene_atlas_annotated.rds"
+rds <- file.path(Sys.getenv("TBI_HIPPOATLAS_SEURAT_DIR", "../data"), "novogene_atlas_annotated.rds")
 cat("== 读取:", rds, "==\n")
 seu <- readRDS(rds)
 
