@@ -8,7 +8,7 @@
 >
 > - **Live WebGL Database**: https://sjt503.github.io/TBI-HippoAtlas/ (dedicated portal repository: https://github.com/SJT503/TBI-HippoAtlas)
 > - **NCBI GEO Accession**: **GSE333879** (https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE333879; BioProject `PRJNA1473151`; `GSM9776429` [Sham], `GSM9776430` [CCI_Scr], `GSM9776431` [CCI_TGFbetaR1_KO])
-> - **Zenodo Archives**: Concept Record https://zenodo.org/records/20508985 (initial v2.0.0 script snapshot: https://zenodo.org/records/24588468)
+> - **Zenodo Archives**: Concept Record https://zenodo.org/records/20508985 (v2.1.0 release archive: https://zenodo.org/records/25389770; initial v2.0.0 script snapshot: https://zenodo.org/records/24588468)
 
 ## Repository Contents (`v2.1.0`)
 

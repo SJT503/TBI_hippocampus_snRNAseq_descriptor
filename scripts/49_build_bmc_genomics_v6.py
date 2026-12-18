@@ -1342,7 +1342,7 @@ def write_readme() -> None:
 - **Locked Title ({n_tw} words)**: `{C.LOCKED_TITLE}`
 - **Authors (6, exact match with public GEO `GSE333879`)**: Jiangtao Sheng*, Lihong Zhu, Xueer Liu, Runmin Lin, Kangsheng Li*, Weiqiang Chen*
 - **Live Zero-Backend WebGL Database**: https://sjt503.github.io/TBI-HippoAtlas/ (portal repository: `https://github.com/SJT503/TBI-HippoAtlas`)
-- **Public Data & Code**: NCBI GEO `GSE333879` (`PRJNA1473151`) · Analysis Pipeline GitHub `SJT503/TBI_hippocampus_snRNAseq_descriptor` · Zenodo Concept Record `https://zenodo.org/records/20508985` (initial v2.0.0 script snapshot `https://zenodo.org/records/24588468`; whitelisted v2.1.0 release prepared in `code_repo_v2_1_clean/`)
+- **Public Data & Code**: NCBI GEO `GSE333879` (`PRJNA1473151`) · Analysis Pipeline GitHub `SJT503/TBI_hippocampus_snRNAseq_descriptor` · Zenodo Concept Record `https://zenodo.org/records/20508985` (v2.1.0 full release archive `https://zenodo.org/records/25389770`; initial v2.0.0 script snapshot `https://zenodo.org/records/24588468`)
 
 ## 1. Dual-Audit Closure Summary (Cloud Carbon-high + Local Codex gpt-6.3)
 
